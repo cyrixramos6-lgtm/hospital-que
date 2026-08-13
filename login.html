@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Flow Monitoring System</title>
+
+    <!-- PWA Manifest & Theme Color -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0A1F44">
+
+    <link rel="stylesheet" href="login.css">
+
+</head>
+
+<body>
+
+<div class="page-background"></div>
+
+<div class="main-container">
+
+    <!-- LEFT PANEL -->
+
+    <section class="left-panel">
+
+        <div class="overlay"></div>
+
+        <div class="header">
+
+            <div class="logo">
+
+                <img src="logo.image.jpg" alt="Hospital Logo">
+
+            </div>
+
+            <div class="hospital-info">
+
+                <h1>Roxas Community Hospital</h1>
+
+                <p>
+                    Patient Flow Monitoring &
+                    <br>
+                    Queue Management System
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <!-- Hospital Image -->
+
+            <img src="login.image.jpg" alt="Hospital">
+
+        </div>
+
+        <div class="hero-content">
+
+            <h2>
+
+                Better Care,<br>
+
+                Smoother Flow
+
+            </h2>
+
+            <p>
+
+                Efficiently manage patient queues and
+                improve hospital services with an
+                organized digital workflow.
+
+            </p>
+
+        </div>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+
+                <div class="icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
+
+                <div>
+
+                    <h3>Real-time Queue</h3>
+
+                    <span>Monitoring</span>
+
+                </div>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                </div>
+
+                <div>
+
+                    <h3>Efficient Patient</h3>
+
+                    <span>Management</span>
+
+                </div>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+
+                <div>
+
+                    <h3>Secure & Reliable</h3>
+
+                    <span>System</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RIGHT PANEL -->
+
+    <section class="right-panel">
+
+        <div class="login-card">
+
+            <h1>Welcome Back!</h1>
+
+            <p>
+
+                Please sign in to continue
+
+            </p>
+
+            <form>
+
+                <div class="input-group">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <input
+                        type="text"
+                        placeholder="Username"
+                        required>
+
+                </div>
+
+                <div class="input-group">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="show-password">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </button>
+
+                </div>
+
+                <div class="input-group">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    <select id="role-select" required>
+                        <option value="" disabled selected>Select Role</option>
+                        <option value="admin">Administrator</option>
+                        <option value="doctor">Medical Doctor</option>
+                        <option value="nurse">Nurse / Triage</option>
+                        <option value="pharmacy">Pharmacy Staff</option>
+                        <option value="laboratory">Laboratory Technician</option>
+                    </select>
+
+                </div>
+
+                <div class="login-options">
+
+                    <label class="remember">
+
+                        <input type="checkbox" checked>
+
+                        <span>Remember me</span>
+
+                    </label>
+
+                    <a href="#" class="forgot-password">
+
+                        Forgot Password?
+
+                    </a>
+
+                </div>
+
+                <button type="submit" class="signin-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+                    Sign In
+
+                </button>
+
+                <div class="divider">
+
+                    <span>OR</span>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="emergency-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    Emergency Access
+
+                </button>
+
+            </form>
+
+            <div class="security-box">
+
+                <div class="security-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+
+                <div class="security-text">
+
+                    <p>
+
+                        This system is for authorized
+                        personnel only.
+
+                    </p>
+
+                    <span>
+
+                        All activities are monitored
+                        and recorded.
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="login.js"></script>
+
+<!-- Service Worker DISABLED for now (was causing stale/cached data on the
+     dashboard). This also actively removes any old service worker still
+     running from before, so cached data can't interfere anymore. -->
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      registrations.forEach((reg) => reg.unregister());
+    });
+  }
+</script>
+
+</body>
+
+</html>

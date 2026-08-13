@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roxas Community Hospital Management System</title>
+<!-- Local Clean Custom Stylesheet -->
+<link rel="stylesheet" href="dashb.css">
+<script src="dashdb.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+<!-- SIDEBAR NAVIGATION -->
+<aside>
+<div>
+<div class="sidebar-header">
+<div class="hospital-logo-icon">
+<span>🏥</span>
+</div>
+<div class="sidebar-title">
+<h1>Roxas Community</h1>
+<p>Hospital Management</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="sidebar-nav">
+<button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-item active">
+<span>🔲</span> Dashboard 
+</button>
+<button onclick="switchView('register-patient')" id="nav-register-patient" class="nav-item">
+<span>➕</span> Register Patient
+</button>
+<button onclick="switchView('call-next-queue')" id="nav-call-next-queue" class="nav-item">
+<span>📢</span> Call Next Queue
+</button>
+<button onclick="switchView('patients')" id="nav-patients" class="nav-item">
+<span>🛏️</span> Patients
+</button>
+<button onclick="switchView('queue-monitor')" id="nav-queue-monitor" class="nav-item">
+<span>📺</span> Queue Monitor
+</button>
+<button onclick="switchView('appointments')" id="nav-appointments" class="nav-item">
+<span>📅</span> Appointments
+</button>
+<button onclick="switchView('departments')" id="nav-departments" class="nav-item">
+<span>🏛️</span> Departments
+</button>
+<button onclick="switchView('doctors')" id="nav-doctors" class="nav-item"> 
+<span>👨‍⚕️</span> Doctors
+</button>
+<button onclick="switchView('reports')" id="nav-reports" class="nav-item">
+<span>📊</span> Reports
+</button>
+<button onclick="switchView('settings')" id="nav-settings" class="nav-item">
+<span>⚙️</span> Settings
+</button>
+</nav>
+</div>
+<!-- Sidebar Footer / Clock Widget -->
+<div class="sidebar-footer">
+<div class="clock-card">
+<div class="clock-header">
+<span id="clock-date">May 31, 2025</span>
+<span class="pulse-dot"></span>
+</div>
+<div class="live-time" id="live-clock">10:24 AM</div>
+</div>
+</div>
+</aside>
+
+<!-- MAIN APP CONTAINER -->
+<div class="main-wrapper"> 
+<!-- TOP APPBAR -->
+<header class="app-bar">
+<div class="app-bar-left">
+<button onclick="toggleSidebarMobile()" class="mobile-toggle">
+<span>☰</span>
+</button>
+<div>
+<h2 id="page-title">Good morning, Admin!</h2>
+<p id="page-subtitle">Welcome back to Roxas Community Hospital</p>
+</div>
+</div>
+<!-- Top Search, Notifications & Profile -->
+<div class="app-bar-right">
+<div class="search-bar-wrapper">
+<span>🔍</span>
+<input type="text" placeholder="Search patient, queue, etc..." class="search-input">
+</div>
+<button class="notification-btn">
+<span>🔔</span>
+<span class="notification-badge"></span>
+</button>
+<div class="admin-profile">
+<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150" alt="Admin Avatar" class="admin-avatar">
+<div class="admin-info">
+<h4>Admin</h4>
+<span>Administrator</span>
+</div>
+</div>
+</div>
+</header>
+
+<!-- CONTENT VIEWPORT AREA -->
+<main class="viewport-area">
+
+<!-- ================= VIEW 1: DASHBOARD ================= -->
+<section id="view-dashboard" class="view-section active" style="display: block;">
+<!-- Top Metric Cards -->
+<div class="grid-cols-4" style="margin-bottom: 24px;">
+<div class="card metric-card">
+<div>
+<span class="metric-title">Total Patients (Today)</span>
+<h3 class="metric-value">128</h3>
+<span class="metric-trend-up">📈 12% from yesterday</span>
+</div>
+<div class="metric-icon-box bg-blue-soft">👥</div>
+</div>
+<div class="card metric-card">
+<div>
+<span class="metric-title">Served (Today)</span>
+<h3 class="metric-value">96</h3>
+<span class="metric-trend-up">📈 8% from yesterday</span>
+</div>
+<div class="metric-icon-box bg-emerald-soft">✅</div>
+</div>
+<div class="card metric-card">
+<div>
+<span class="metric-title">In Queue</span>
+<h3 class="metric-value">32</h3>
+<span class="metric-trend-down">📉 5% from yesterday</span>
+</div>
+<div class="metric-icon-box bg-amber-soft">⏰</div>
+</div>
+<div class="card metric-card">
+<div>
+<span class="metric-title">Total Appointments</span>
+<h3 class="metric-value">56</h3>
+<span class="metric-trend-up">📈 15% from yesterday</span>
+</div>
+<div class="metric-icon-box bg-indigo-soft">📅</div>
+</div>
+</div>
+
+<!-- Middle Grid: Call Queue & Quick Register & Queue List -->
+<div class="grid-cols-3" style="margin-bottom: 24px;">
+<!-- Call Next Queue Card -->
+<div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+<div>
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+<h3 style="font-size: 12px; font-weight: 700; text-transform: uppercase;">📢 Call Next Queue</h3>
+<span style="font-size: 10px; background: #eff6ff; color: #2563eb; font-weight: 700; padding: 4px 10px; border-radius: 999px;">Live System</span>
+</div>
+<div class="grid-cols-2" style="margin: 24px 0; text-align: center;">
+<div style="background: #f8fafc; padding: 16px; border-radius: 16px; border: 1px solid #f1f5f9;">
+<span style="font-size: 10px; font-weight: 700; color: #94a3b8; display: block; margin-bottom: 4px; text-transform: uppercase;">Current</span>
+<span id="dash-current-q" style="font-size: 30px; font-weight: 800; color: #2563eb;">023</span>
+<p style="font-size: 12px; font-weight: 700; color: #334155; margin-top: 4px;">Juan Dela Cruz</p>
+</div>
+<div style="background: #f8fafc; padding: 16px; border-radius: 16px; border: 1px solid #f1f5f9;">
+<span style="font-size: 10px; font-weight: 700; color: #94a3b8; display: block; margin-bottom: 4px; text-transform: uppercase;">Next</span>
+<span id="dash-next-q" style="font-size: 30px; font-weight: 800; color: #334155;">024</span>
+<p style="font-size: 12px; font-weight: 700; color: #64748b; margin-top: 4px;">Maria Santos</p>
+</div>
+</div>
+</div>
+<button onclick="triggerCallQueue()" class="btn-primary">📢 Call Next Queue Number</button>
+</div>
+
+<!-- Register Patient Card -->
+<div class="card">
+<h3 style="font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 16px;">➕ Register Patient</h3>
+<form onsubmit="handleQuickRegister(event)" style="display: flex; flex-direction: column; gap: 12px;">
+<div class="form-group">
+<label class="form-label">Full Name</label>
+<input type="text" id="qr-name" required placeholder="Enter full name" class="form-control">
+</div>
+<div class="grid-cols-2" style="gap: 12px;">
+<div class="form-group">
+<label class="form-label">Sex</label>
+<select id="qr-sex" class="form-control">
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+</select>
+</div>
+<div class="form-group">
+<label class="form-label">Birthdate</label>
+<input type="text" id="qr-bday" placeholder="mm/dd/yyyy" class="form-control">
+</div>
+</div>
+<div class="form-group">
+<label class="form-label">PhilHealth / YAKAP Card No.</label>
+<input type="text" placeholder="Optional Card No." class="form-control">
+</div>
+<button type="submit" class="btn-primary btn-emerald" style="margin-top: 8px;">➕ Register Patient</button>
+</form>
+</div>
+
+<!-- Current Queue Table Preview -->
+<div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+<div>
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+<h3 style="font-size: 12px; font-weight: 700; text-transform: uppercase;">Current Queue</h3>
+<button onclick="switchView('queue-monitor')" style="font-size: 12px; color: #2563eb; font-weight: 700; background: none; border: none; cursor: pointer;">View All</button>
+</div>
+<div class="table-container">
+<table class="data-table">
+<thead>
+<tr>
+<th>Queue</th>
+<th>Patient Name</th>
+<th>Department</th>
+</tr>
+</thead>
+<tbody id="dash-queue-tbody"></tbody>
+</table>
+</div>
+</div>
+<span style="font-size: 11px; color: var(--text-muted); font-weight: 500; display: block; margin-top: 12px;">Waiting in queue: <strong style="color: #334155;">32 patients</strong></span>
+</div>
+</div>
+</section>
+
+<!-- ================= VIEW 2: REGISTER PATIENT ================= -->
+<section id="view-register-patient" class="view-section">
+<div class="grid-cols-3">
+<div class="card" style="grid-span: span 2; grid-column: span 2;">
+<h3 style="font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 20px;">Patient Information Form</h3>
+<form onsubmit="handleFullPatientSubmit(event)" style="display: flex; flex-direction: column; gap: 16px;">
+<div class="grid-cols-2">
+<div class="form-group"><label class="form-label">Full Name *</label><input type="text" id="fp-name" required placeholder="Enter full name" class="form-control"></div>
+<div class="form-group"><label class="form-label">Date of Birth *</label><input type="text" id="fp-bday" required placeholder="mm/dd/yyyy" class="form-control"></div>
+</div>
+<div class="grid-cols-2">
+<div class="form-group"><label class="form-label">Sex *</label><select id="fp-sex" class="form-control"><option value="Male">Male</option><option value="Female">Female</option></select></div>
+<div class="form-group"><label class="form-label">Civil Status</label><select class="form-control"><option>Single</option><option>Married</option><option>Widowed</option></select></div>
+</div>
+<div class="grid-cols-2">
+<div class="form-group"><label class="form-label">Address *</label><input type="text" placeholder="Enter complete address" class="form-control"></div>
+<div class="form-group"><label class="form-label">Contact Number *</label><input type="text" placeholder="Enter contact number" class="form-control"></div>
+</div>
+<div class="grid-cols-2">
+<div class="form-group"><label class="form-label">PhilHealth / YAKAP Card No.</label><input type="text" placeholder="Enter card number" class="form-control"></div>
+<div class="form-group"><label class="form-label">Patient Type *</label><select id="fp-type" class="form-control"><option value="New">New Patient</option><option value="Old">Old Patient / Returning</option></select></div>
+</div>
+<div class="form-group"><label class="form-label">Remarks / Medical History (Optional)</label><textarea rows="3" placeholder="Add any notes or symptoms..." class="form-control" style="resize: vertical;"></textarea></div>
+<div style="display: flex; justify-content: flex-end; gap: 12px; padding-top: 12px;">
+<button type="reset" style="padding: 10px 20px; border-radius: 12px; border: 1px solid var(--border-color); font-size: 12px; font-weight: 700; background: white; cursor: pointer;">Cancel</button>
+<button type="submit" class="btn-primary" style="width: auto; padding: 10px 24px;">Save Patient Record</button>
+</div>
+</form>
+</div>
+<div class="card">
+<h3 style="font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 16px;">Registration Guide</h3>
+<ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 12px; color: #475569;">
+<li>✅ Fill out all mandatory fields marked with an asterisk (*).</li>
+<li>✅ Ensure PhilHealth or YAKAP card numbers are accurately encoded.</li>
+<li>✅ Select correct patient category (New or Old).</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ================= VIEW 3: CALL NEXT QUEUE ================= -->
+<section id="view-call-next-queue" class="view-section">
+<div class="grid-cols-2">
+<div class="card" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px;">
+<span style="font-size: 10px; font-weight: 700; color: #2563eb; text-transform: uppercase; letter-spacing: 0.1em; background: #eff6ff; padding: 6px 16px; border-radius: 999px; margin-bottom: 24px;">Live Queue Console</span>
+<div style="font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase; margin-bottom: 8px;">Now Serving Queue Number</div>
+<div id="console-current-q" style="font-size: 96px; font-weight: 900; color: #2563eb; letter-spacing: -0.05em; margin: 8px 0;">023</div>
+<h3 id="console-current-name" style="font-size: 18px; font-weight: 700; color: #1e293b; margin-bottom: 24px;">Juan Dela Cruz</h3>
+<button onclick="triggerCallQueue()" class="btn-primary" style="max-width: 320px; padding: 16px;">📢 Call Next Patient in Queue</button>
+</div>
+<div class="card">
+<h3 style="font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 16px;">Upcoming Queue Line</h3>
+<div class="table-container">
+<table class="data-table">
+<thead>
+<tr>
+<th>Queue</th>
+<th>Patient Name</th>
+<th>Department</th>
+</tr>
+</thead>
+<tbody id="queue-console-tbody"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ================= VIEW 4: PATIENTS RECORD ================= -->
+<section id="view-patients" class="view-section">
+<div class="card" style="display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center;">
+<h3 style="font-size: 12px; font-weight: 700; text-transform: uppercase;">Comprehensive Patient Records</h3>
+<div style="display: flex; gap: 12px; align-items: center;">
+<input type="text" placeholder="Search patient..." class="form-control" style="width: 250px;">
+<button onclick="switchView('register-patient')" class="btn-primary" style="width: auto; padding: 8px 16px;">➕ Add Patient</button>
+</div>
+</div>
+<div class="table-container">
+<table class="data-table">
+<thead>
+<tr style="background: #f8fafc;">
+<th style="padding: 12px;">Patient ID</th>
+<th style="padding: 12px;">Full Name</th>
+<th style="padding: 12px;">Sex</th>
+<th style="padding: 12px;">Birthdate</th>
+<th style="padding: 12px;">Type</th>
+<th style="padding: 12px;">Department</th>
+<th style="padding: 12px;">Status</th>
+</tr>
+</thead>
+<tbody id="full-patients-tbody"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- ================= VIEW 5: QUEUE MONITOR ================= -->
+<section id="view-queue-monitor" class="view-section">
+<div style="background: linear-gradient(to right, #1e3a8a, #312e81); padding: 32px; border-radius: 24px; color: white; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);">
+<div>
+<span style="background: rgba(59, 130, 246, 0.3); color: #bfdbfe; font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 999px; text-transform: uppercase;">Live Display Screen</span>
+<h2 style="font-size: 32px; font-weight: 900; margin-top: 12px;">Queue Status Board</h2>
+<p style="font-size: 12px; color: #bfdbfe; margin-top: 4px;">Real-time hospital queue broadcast feed</p>
+</div>
+<div style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); padding: 24px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); text-align: center;">
+<span style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: #bfdbfe;">Now Serving</span>
+<div id="monitor-big-q" style="font-size: 56px; font-weight: 900; margin: 4px 0;">023</div>
+<span id="monitor-big-name" style="font-size: 13px; font-weight: 600; color: #dbeafe;">Juan Dela Cruz</span>
+</div>
+</div>
+</section>
+
+<!-- ================= VIEW 6: APPOINTMENTS ================= -->
+<section id="view-appointments" class="view-section">
+<div class="card">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+<h3 style="font-size: 12px; font-weight: 700; text-transform: uppercase;">Scheduled Appointments</h3>
+<button class="btn-primary" style="width: auto; padding: 8px 16px;">New Appointment</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px;">
+<div style="padding: 16px; border-radius: 12px; border: 1px solid #f1f5f9; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 500;">
+<div><strong style="color: #0f172a;">Ana Garcia</strong> - Dermatology (Dr. Miguel Tan)</div>
+<span style="background: #eff6ff; color: #2563eb; padding: 4px 12px; border-radius: 999px; font-weight: 700;">May 31, 2025 - 01:00 PM</span>
+</div>
+<div style="padding: 16px; border-radius: 12px; border: 1px solid #f1f5f9; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 500;">
+<div><strong style="color: #0f172a;">Juan Dela Cruz</strong> - General Checkup (Dr. Ana Reyes)</div>
+<span style="background: #ecfdf5; color: #059669; padding: 4px 12px; border-radius: 999px; font-weight: 700;">May 31, 2025 - 09:00 AM</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ================= VIEW 7: DEPARTMENTS ================= -->
+<section id="view-departments" class="view-section">
+<div class="grid-cols-4">
+<div class="card"><span style="font-size: 11px; color: var(--text-light); font-weight: 700; text-transform: uppercase;">General Checkup</span><h4 style="font-size: 18px; font-weight: 800; color: #0f172a; margin-top: 4px;">57 Active</h4></div>
+<div class="card"><span style="font-size: 11px; color: var(--text-light); font-weight: 700; text-transform: uppercase;">Pediatrics</span><h4 style="font-size: 18px; font-weight: 800; color: #0f172a; margin-top: 4px;">25 Active</h4></div>
+<div class="card"><span style="font-size: 11px; color: var(--text-light); font-weight: 700; text-transform: uppercase;">Cardiology</span><h4 style="font-size: 18px; font-weight: 800; color: #0f172a; margin-top: 4px;">21 Active</h4></div>
+<div class="card"><span style="font-size: 11px; color: var(--text-light); font-weight: 700; text-transform: uppercase;">Dermatology</span><h4 style="font-size: 18px; font-weight: 800; color: #0f172a; margin-top: 4px;">17 Active</h4></div>
+</div>
+</section>
+
+<!-- ================= VIEW 8: DOCTORS ================= -->
+<section id="view-doctors" class="view-section">
+<div class="card">
+<h3 style="font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 16px;">Medical Staff & Doctors on Duty</h3>
+<div class="grid-cols-3">
+<div style="padding: 16px; border-radius: 12px; border: 1px solid #f1f5f9; background: #f8fafc; display: flex; align-items: center; gap: 12px;">
+<div style="width: 40px; height: 40px; border-radius: 12px; background: #2563eb; color: white; font-weight: 700; display: flex; align-items: center; justify-content: center;">AR</div>
+<div>
+<h4 style="font-size: 12px; font-weight: 700; color: #0f172a;">Dr. Ana Reyes</h4>
+<span style="font-size: 10px; color: #2563eb; font-weight: 600;">General Checkup</span>
+</div>
+</div>
+<div style="padding: 16px; border-radius: 12px; border: 1px solid #f1f5f9; background: #f8fafc; display: flex; align-items: center; gap: 12px;">
+<div style="width: 40px; height: 40px; border-radius: 12px; background: #059669; color: white; font-weight: 700; display: flex; align-items: center; justify-content: center;">PR</div>
+<div>
+<h4 style="font-size: 12px; font-weight: 700; color: #0f172a;">Dr. Pedro Ramos</h4>
+<span style="font-size: 10px; color: #059669; font-weight: 600;">Pediatrics</span>
+</div>
+</div>
+<div style="padding: 16px; border-radius: 12px; border: 1px solid #f1f5f9; background: #f8fafc; display: flex; align-items: center; gap: 12px;">
+<div style="width: 40px; height: 40px; border-radius: 12px; background: #4f46e5; color: white; font-weight: 700; display: flex; align-items: center; justify-content: center;">MT</div>
+<div>
+<h4 style="font-size: 12px; font-weight: 700; color: #0f172a;">Dr. Miguel Tan</h4>
+<span style="font-size: 10px; color: #4f46e5; font-weight: 600;">Dermatology</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ================= VIEW 9: REPORTS ================= -->
+<section id="view-reports" class="view-section">
+<div class="card" style="display: flex; flex-direction: column; gap: 16px;">
+<h3 style="font-size: 12px; font-weight: 700; text-transform: uppercase;">System Activity Logs & Reports</h3>
+<div id="full-activity-feed" style="display: flex; flex-direction: column; gap: 12px; font-size: 12px;"></div>
+</div>
+</section>
+
+<!-- ================= VIEW 10: SETTINGS ================= -->
+<section id="view-settings" class="view-section">
+<div class="card" style="max-width: 768px;">
+<h3 style="font-size: 12px; font-weight: 700; text-transform: uppercase; margin-bottom: 24px;">⚙️ General Hospital Settings</h3>
+<form onsubmit="saveSettings(event)" style="display: flex; flex-direction: column; gap: 16px;">
+<div class="grid-cols-2">
+<div class="form-group"><label class="form-label">Hospital Name</label><input type="text" value="Roxas Community Hospital" class="form-control"></div>
+<div class="form-group"><label class="form-label">Time Zone</label><select class="form-control"><option>(GMT+08:00) Manila, Singapore</option></select></div>
+</div>
+<div class="grid-cols-2">
+<div class="form-group"><label class="form-label">Date Format</label><select class="form-control"><option>MM/DD/YYYY</option><option>DD/MM/YYYY</option></select></div>
+<div class="form-group"><label class="form-label">Default Queue Display Mode</label><select class="form-control"><option>All Departments</option><option>Filtered by Ward</option></select></div>
+</div>
+<div style="padding-top: 12px; display: flex; justify-content: flex-end;">
+<button type="submit" class="btn-primary" style="width: auto; padding: 12px 24px;">Save System Changes</button>
+</div>
+</form>
+</div>
+</section>
+
+</main>
+</div>
+</div>
+
+<!-- JAVASCRIPT CONTROLLER LOGIC -->
+ <script src="dashdb.js"></script>
+<script>
+const appState = {
+currentQueue: 23,
+nextQueue: 24,
+patients: [
+{ id: '023', name: 'Juan Dela Cruz', sex: 'Male', birthdate: '05/12/1985', type: 'Old', department: 'General Checkup', status: 'In Service' },
+{ id: '024', name: 'Maria Santos', sex: 'Female', birthdate: '08/21/1992', type: 'New', department: 'Pediatrics', status: 'In Queue' },
+{ id: '025', name: 'Pedro Reyes', sex: 'Male', birthdate: '11/03/1978', type: 'Old', department: 'Cardiology', status: 'In Queue' },
+{ id: '026', name: 'Ana Garcia', sex: 'Female', birthdate: '02/14/1995', type: 'New', department: 'Dermatology', status: 'In Queue' },
+{ id: '027', name: 'Luis Moreno', sex: 'Male', birthdate: '07/30/1988', type: 'Old', department: 'General Checkup', status: 'In Queue' }
+],
+activities: [
+{ text: 'Juan Dela Cruz registered successfully', time: '10:23 AM', icon: '➕', color: 'emerald' },
+{ text: 'Called Queue #022 - Pedro Reyes', time: '10:20 AM', icon: '📢', color: 'blue' },
+{ text: 'Maria Santos marked as served', time: '10:18 AM', icon: '✅', color: 'purple' }
+]
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+initClock();
+renderAllViews();
+});
+
+function initClock() {
+const update = () => {
+const now = new Date();
+let h = now.getHours();
+const m = now.getMinutes();
+const ampm = h >= 12 ? 'PM' : 'AM';
+h = h % 12 || 12;
+const minStr = m < 10 ? '0' + m : m;
+document.getElementById('live-clock').textContent = `${h}:${minStr} ${ampm}`;
+};
+update();
+setInterval(update, 1000);
+}
+
+function switchView(viewId) {
+document.querySelectorAll('.view-section').forEach(sec => {
+sec.classList.remove('active');
+sec.style.display = 'none';
+});
+const activeSec = document.getElementById(`view-${viewId}`);
+if(activeSec) {
+activeSec.classList.add('active');
+activeSec.style.display = 'block';
+}
+
+document.querySelectorAll('.nav-item').forEach(item => {
+item.classList.remove('active');
+});
+const activeBtn = document.getElementById(`nav-${viewId}`);
+if (activeBtn) {
+activeBtn.classList.add('active');
+}
+
+const titles = {
+'dashboard': ['Good morning, Admin!', 'Welcome back to Roxas Community Hospital'],
+'register-patient': ['Patient Registration', 'Add new patient records into hospital database'],
+'call-next-queue': ['Queue Calling Console', 'Live queue management control'],
+'patients': ['Patient Records', 'Complete database of registered hospital patients'],
+'queue-monitor': ['Queue Monitor', 'Real-time queue broadcast screen'],
+'appointments': ['Appointments Schedule', 'Manage upcoming doctor visits'],
+'departments': ['Hospital Departments', 'Medical units and active patient distributions'],
+'doctors': ['Medical Staff & Doctors', 'Directory of attending physicians'],
+'reports': ['Analytics & Reports', 'Comprehensive hospital operational insights'],
+'settings': ['System Settings', 'Configure hospital options and preferences']
+};
+
+if (titles[viewId]) {
+document.getElementById('page-title').textContent = titles[viewId][0];
+document.getElementById('page-subtitle').textContent = titles[viewId][1];
+}
+}
+
+function toggleSidebarMobile() {
+const aside = document.querySelector('aside');
+aside.classList.toggle('show');
+}
+
+function triggerCallQueue() {
+appState.currentQueue = appState.nextQueue;
+appState.nextQueue += 1;
+const curStr = String(appState.currentQueue).padStart(3, '0');
+const nextStr = String(appState.nextQueue).padStart(3, '0');
+document.getElementById('dash-current-q').textContent = curStr;
+document.getElementById('dash-next-q').textContent = nextStr;
+document.getElementById('console-current-q').textContent = curStr;
+document.getElementById('monitor-big-q').textContent = curStr;
+logActivity(`Called Queue #${curStr}`, '📢', 'blue');
+renderAllViews();
+showToast(`Successfully called Queue #${curStr}`, 'info');
+}
+
+function handleQuickRegister(e) {
+e.preventDefault();
+const name = document.getElementById('qr-name').value;
+const sex = document.getElementById('qr-sex').value;
+const bday = document.getElementById('qr-bday').value || '01/01/1990';
+addNewPatientRecord(name, sex, bday, 'New');
+document.getElementById('qr-name').value = '';
+document.getElementById('qr-bday').value = '';
+}
+
+function handleFullPatientSubmit(e) {
+e.preventDefault();
+const name = document.getElementById('fp-name').value;
+const sex = document.getElementById('fp-sex').value;
+const bday = document.getElementById('fp-bday').value;
+const type = document.getElementById('fp-type').value;
+addNewPatientRecord(name, sex, bday, type);
+e.target.reset();
+switchView('dashboard');
+}
+
+function addNewPatientRecord(name, sex, bday, type) {
+const newId = String(appState.patients.length + 23).padStart(3, '0');
+appState.patients.unshift({
+id: newId, name: name, sex: sex, birthdate: bday, type: type, department: 'General Checkup', status: 'In Queue'
+});
+logActivity(`${name} registered successfully`, '➕', 'emerald');
+renderAllViews();
+showToast(`Patient ${name} registered successfully!`, 'success');
+}
+
+function logActivity(text, icon, color) {
+const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+appState.activities.unshift({ text, time: timeNow, icon, color });
+if (appState.activities.length > 10) appState.activities.pop();
+}
+
+function renderAllViews() {
+const dashTbody = document.getElementById('dash-queue-tbody');
+const consoleTbody = document.getElementById('queue-console-tbody');
+const fullPatientsTbody = document.getElementById('full-patients-tbody');
+const activityFeed = document.getElementById('activity-feed');
+const fullActivityFeed = document.getElementById('full-activity-feed');
+
+if (dashTbody) {
+dashTbody.innerHTML = appState.patients.slice(0, 5).map((p, idx) => `
+<tr style="${idx === 0 ? 'background: rgba(239, 64, 246, 0.05); font-weight: bold; color: #2563eb;' : ''}">
+<td>${p.id}</td>
+<td>${p.name}</td>
+<td>${p.department}</td>
+</tr>
+`).join('');
+}
+
+if (consoleTbody) {
+consoleTbody.innerHTML = appState.patients.slice(1, 6).map(p => `
+<tr>
+<td style="font-weight: bold;">${p.id}</td>
+<td>${p.name}</td>
+<td>${p.department}</td>
+</tr>
+`).join('');
+}
+
+if (fullPatientsTbody) {
+fullPatientsTbody.innerHTML = appState.patients.map(p => `
+<tr>
+<td style="font-weight: bold; color: #2563eb;">P${p.id}</td>
+<td style="font-weight: bold; color: #1e293b;">${p.name}</td>
+<td><span style="padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; background: ${p.sex === 'Male' ? '#eff6ff; color: #2563eb;' : '#fdf2f8; color: #db2777;'}">${p.sex}</span></td>
+<td>${p.birthdate}</td>
+<td><span style="padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; background: #ecfdf5; color: #059669;">${p.type}</span></td>
+<td>${p.department}</td>
+<td><span style="display: flex; align-items: center; gap: 6px; color: #059669; font-weight: bold;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #059669;"></span> Active</span></td>
+</tr>
+`).join('');
+}
+
+const renderActivityHTML = appState.activities.map(act => `
+<div class="activity-item">
+<div class="activity-icon" style="background: #f1f5f9; color: #334155;">
+<span>${act.icon}</span>
+</div>
+<div style="flex: 1;">
+<p style="font-weight: bold; color: #1e293b; line-height: 1.25;">${act.text}</p>
+<span style="font-size: 10px; color: #94a3b8; margin-top: 2px; display: block;">${act.time}</span>
+</div>
+</div>
+`).join('');
+
+if (activityFeed) activityFeed.innerHTML = renderActivityHTML;
+if (fullActivityFeed) fullActivityFeed.innerHTML = renderActivityHTML;
+}
+
+function saveSettings(e) {
+e.preventDefault();
+showToast('Hospital settings saved successfully!', 'success');
+}
+
+function showToast(message, type = 'success') {
+const toast = document.createElement('div');
+toast.className = `toast-popup`;
+toast.style.cssText = `position: fixed; bottom: 24px; right: 24px; z-index: 50; padding: 12px 20px; border-radius: 12px; color: white; font-size: 12px; font-weight: bold; background: ${type === 'success' ? '#059669' : '#2563eb'}; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 8px;`;
+toast.innerHTML = `<span>✔</span> ${message}`;
+document.body.appendChild(toast);
+setTimeout(() => toast.remove(), 3000);
+}
+</script>
+
+</body>
+</html>
